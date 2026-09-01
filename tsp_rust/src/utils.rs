@@ -40,3 +40,21 @@ pub fn create_random_path(vertices_amt: usize) -> Vec<usize>{
 
     path
 }
+
+pub fn randomize_vec_order<T>(vector: &mut Vec<T>) {
+    let mut rng = rand::rng();
+    vector.shuffle(&mut rng);
+}
+
+
+pub fn print_vec_as_cycle(matrix: &AdjencyMatrix, vector: &Vec<usize>) {
+    let path_str = vector
+        .iter()
+        .map(|v| v.to_string())
+        .collect::<Vec<_>>()
+        .join(" -> ");
+
+    let cost = calc_path_cost(matrix, vector, true).unwrap();
+    println!("[COST]: {}", cost);
+    println!("{} -> {}", path_str, vector[0])
+}
